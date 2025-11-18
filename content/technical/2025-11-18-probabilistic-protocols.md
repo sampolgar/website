@@ -57,3 +57,8 @@ Completeness is a lower bound on the probability the protocol accepts an honest 
 - **Completeness**: is a lowerbound, the condition $P(X_G=1) \ge \frac{1}{2} + \frac{\varepsilon_2}{2}$ is a minimum for an honest prover with a true statement
 
 - **Soundness**: is an upper bound, the condition $P(X_B=1) \le \frac{1}{2} + \frac{\varepsilon_1}{2}$ is a maximum on any cheating Merlins success. Any malicious prover with a false statement cannot fool the verifier with a probability higher than this.
+
+TODO
+
+- Amplification (parallel, sequential)
+- Zero Knowledge
