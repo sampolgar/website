@@ -50,7 +50,10 @@ The verifier doesn't know which coin is being flipped. Verifier runs the protoco
 
 The protocol's security relies on the statistical gap ($\frac{\varepsilon_2 - \varepsilon_1}{2}$) between the two coins, which is what makes their outcomes distinguishable.
 
-TODO
+## 5. the bounds
 
-- reference the paper when its on Arxiv
-- continue to discuss the completeness and soundness conditions and bounds
+Completeness is a lower bound on the probability the protocol accepts an honest Merlin, soundness is an upper bound on the probability that any malicious Merlin succeeds which should be very small.
+
+- **Completeness**: is a lowerbound, the condition $P(X_G=1) \ge \frac{1}{2} + \frac{\varepsilon_2}{2}$ is a minimum for an honest prover with a true statement
+
+- **Soundness**: is an upper bound, the condition $P(X_B=1) \le \frac{1}{2} + \frac{\varepsilon_1}{2}$ is a maximum on any cheating Merlins success. Any malicious prover with a false statement cannot fool the verifier with a probability higher than this.
