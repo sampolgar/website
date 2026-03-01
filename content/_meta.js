@@ -3,8 +3,8 @@ export default {
     title: "Home",
     type: "page",
   },
-  technical: {
-    title: "Technical",
+  blog: {
+    title: "blog",
     type: "page",
   },
   running: {
@@ -15,8 +15,8 @@ export default {
     title: "Life",
     type: "page",
   },
-  about: {
-    title: "About",
+  publications: {
+    title: "Publications",
     type: "page",
   },
 };
