@@ -23,3 +23,4 @@ There are many good resources on writing and improving proofs. These are mention
 - [Stanford CS103](https://web.stanford.edu/class/archive/cs/cs103/cs103.1262/proofwriting_checklist), but also a [PDF here](../../content/2022025-06-26-howtodocs/cs103_proofwriting.pdf) incase we lose access
 - [John Lee, University of Washington]: (https://sites.math.washington.edu/~lee/Writing/writing-proofs.pdf), also [PDF here](../../content/2022025-06-26-howtodocs/lee_proofs.pdf)
 - [Michael Hutchings, Berkeley]: (https://sites.math.washington.edu/~lee/Writing/writing-proofs.pdf), also [PDF here](../../content/2022025-06-26-howtodocs/hutching_proofs.pdf)
+https://users.cs.northwestern.edu/~riesbeck/proofs.html
