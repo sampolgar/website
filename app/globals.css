@@ -1,0 +1,626 @@
+/* ---------- Tokens ---------- */
+
+:root {
+  color-scheme: light dark;
+  --bg: #fcfcfa;
+  --fg: #1f1e1c;
+  --muted: #6b6963;
+  --line: #e6e3dc;
+  --tint: #f3f1ec;
+  --accent: #0f5fa6; /* the blue from the logo, darkened for contrast */
+
+  --serif: var(--font-serif), Georgia, "Times New Roman", serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151513;
+    --fg: #e7e4dd;
+    --muted: #9c9990;
+    --line: #2e2c28;
+    --tint: #1e1d1a;
+    --accent: #79b6ee;
+  }
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 1.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.container {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ---------- Header & footer ---------- */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 2.25rem 0 3.5rem;
+}
+
+.site-name {
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--fg);
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 6rem;
+  padding: 1.5rem 0 3rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.site-footer a {
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--fg);
+}
+
+/* ---------- Prose ---------- */
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.prose h1 {
+  font-size: 2.1rem;
+  margin: 0 0 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+/* Some posts use # for sections; treat those like h2. */
+.prose > h1:not(:first-child),
+.prose h2 {
+  font-size: 1.45rem;
+  margin: 2.75rem 0 0.75rem;
+}
+
+.prose h3 {
+  font-size: 1.2rem;
+  margin: 2rem 0 0.5rem;
+}
+
+.prose h4 {
+  font-size: 1rem;
+  margin: 1.5rem 0 0.25rem;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre,
+.prose table,
+.prose details {
+  margin: 0 0 1.25rem;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.35rem;
+}
+
+.prose li {
+  margin: 0.3rem 0;
+}
+
+.prose li > ul,
+.prose li > ol,
+.prose li > p {
+  margin: 0.3rem 0;
+}
+
+.prose li::marker {
+  color: var(--muted);
+}
+
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose blockquote {
+  padding: 0 0 0 1.1rem;
+  margin-left: 0;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+/* Code */
+
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.84em;
+  background: var(--tint);
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+}
+
+.prose pre {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  display: grid;
+}
+
+.prose pre code span {
+  color: var(--shiki-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  .prose pre code span {
+    color: var(--shiki-dark);
+  }
+}
+
+/* Tables scroll sideways instead of breaking the layout. */
+
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+
+.prose th,
+.prose td {
+  padding: 0.45rem 0.8rem 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  font-weight: 600;
+  border-bottom-color: var(--muted);
+}
+
+/* Math */
+
+.katex {
+  font-size: 1.07em;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15rem 0;
+}
+
+/* Disclosure blocks (<details>) */
+
+.prose details > summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+
+.prose details[open] > summary {
+  margin-bottom: 1rem;
+}
+
+/* ---------- Small UI pieces ---------- */
+
+.badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  vertical-align: 0.15em;
+}
+
+/* RSS subscribe line on /blog */
+
+.prose .feed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  margin: -0.25rem 0 2.5rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.prose .feed svg {
+  color: #e8782a; /* the usual RSS orange */
+}
+
+.prose .feed .feed-url {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--fg);
+  background: var(--tint);
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.prose .feed button {
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--fg);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.12rem 0.55rem;
+  cursor: pointer;
+}
+
+.prose .feed button:hover {
+  border-color: var(--muted);
+}
+
+/* ---------- Home ---------- */
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.prose .profile-photo {
+  width: 7.5rem;
+  height: 7.5rem;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 50%;
+}
+
+.prose .profile h1 {
+  margin: 0;
+}
+
+.tagline {
+  margin: 0.25rem 0 0.6rem;
+  color: var(--muted);
+}
+
+.prose .profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+
+.prose .profile-links a {
+  text-decoration: none;
+}
+
+.prose .profile-links a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Post lists ---------- */
+
+.prose .post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+}
+
+.prose .post-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose .post-list li:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.prose .post-list a {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.prose .post-list a:hover {
+  color: var(--accent);
+}
+
+.post-list time {
+  margin-left: auto;
+  padding-left: 1rem;
+  flex-shrink: 0;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* ---------- Posts ---------- */
+
+.post-header {
+  margin-bottom: 2.25rem;
+}
+
+.prose .back {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.prose .back:hover {
+  color: var(--fg);
+}
+
+.prose .post-header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.post-meta {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.prose .toc {
+  margin: 0 0 2.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--line);
+}
+
+.prose .toc-label {
+  margin: 0 0 0.35rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.prose .toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.prose .toc li {
+  margin: 0.2rem 0;
+}
+
+.prose .toc a {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.prose .toc a:hover {
+  color: var(--accent);
+}
+
+.post-footer {
+  margin-top: 3.5rem;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+
+.prose .post-footer a {
+  text-decoration: none;
+}
+
+/* ---------- Publications ---------- */
+
+.prose .pubs {
+  list-style: none;
+  padding: 0;
+}
+
+.prose .pubs li {
+  margin: 0 0 1.6rem;
+}
+
+.pubs li > span {
+  display: block;
+}
+
+.pub-title {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pub-venue {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.prose .pub-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.2rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+}
+
+/* ---------- CV ---------- */
+
+.prose .cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 1.25rem;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+
+.cv-embed {
+  display: block;
+  width: 100%;
+  height: 85vh;
+  min-height: 36rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 560px) {
+  body {
+    font-size: 1.0625rem;
+  }
+
+  .site-header {
+    padding: 1.5rem 0 2.5rem;
+  }
+
+  .prose h1 {
+    font-size: 1.75rem;
+  }
+
+  .profile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .post-list time {
+    font-size: 0.75rem;
+  }
+
+  .cv-embed {
+    display: none;
+  }
+}

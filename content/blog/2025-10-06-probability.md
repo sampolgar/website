@@ -1,8 +1,11 @@
+---
+title: "Probability notes from set theory to more advanced"
+date: 2025-10-06
+---
+
 <!-- Defining Probability through Set Theory and Axioms -->
 
 <!-- https://law-and-algorithms.github.io/assets/files/Probability_Book_Excerpt_BlitzsteinHwang.pdf#page=22.14 -->
-
-# Probability notes from set theory to more advanced
 
 ## Set theory
 
@@ -129,9 +132,9 @@ The proof follows this path:
 1.  **Write the Success Probability:** For any such $M^*_S$, we calculated its exact success probability:
     $P(\text{success} \mid M^*_S) = \frac{1}{2} \cdot P(x_0 \notin S) + \frac{1}{2} \cdot P(x_1 \in S)$
     $P(\text{success} \mid M^*_S) = \frac{1}{2} (1 - u_k(S) + p(S))$
-    [cite_start]$P(\text{success} \mid M^*_S) = \frac{1}{2} (1 + (p(S) - u_k(S)))$ [cite: 219]
+    $P(\text{success} \mid M^*_S) = \frac{1}{2} (1 + (p(S) - u_k(S)))$
 
-2.  [cite_start]**Apply the Soundness Promise:** We are _promised_ that the distributions are close[cite: 216]. This promise is $d_{TV}(p, u_k) \le \epsilon_1$.
+2.  **Apply the Soundness Promise:** We are _promised_ that the distributions are close. This promise is $d_{TV}(p, u_k) \le \epsilon_1$.
 
 3.  **Use the Definition of TV Distance:** The total variation distance is _defined_ as the maximum possible "advantage" over all possible sets:
     $d_{TV}(p, u_k) = \sup_{S' \subseteq \mathcal{X}} (p(S') - u_k(S'))$
@@ -151,7 +154,7 @@ The proof follows this path:
 
 #### 1.2 Extending to any Randomized Prover ($M^*_r$)
 
-[cite_start]This is the "convexity" or "averaging" part of the argument[cite: 219].
+This is the "convexity" or "averaging" part of the argument.
 
 1.  **Define a Randomized Prover:** A randomized prover $M^*_r$ is simply an algorithm that _randomly chooses_ which deterministic strategy $M^*_S$ to run. Formally, it's a probability distribution $\mathcal{D}$ over all possible sets $S$.
 
@@ -175,7 +178,7 @@ Here are the "other bits" we defined, which form the conceptual toolkit for unde
 
 - **Honest Prover ($M$) vs. Adversarial Prover ($M^*$):**
 
-  - [cite_start]$M$ (no star) is the **honest** prover who follows the protocol as written (e.g., in Algorithm 1, $M$ uses the _Scheffé set_ for its strategy)[cite: 210, 211].
+  - $M$ (no star) is the **honest** prover who follows the protocol as written (e.g., in Algorithm 1, $M$ uses the _Scheffé set_ for its strategy).
   - $M^*$ (with star) is an **adversarial** or **arbitrary** prover. This represents _any_ possible algorithm (even a malicious, cheating one) that the prover might use. The soundness proof must hold "for all $M^*$."
 
 - **Deterministic Strategy ($M^*_d$):**

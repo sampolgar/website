@@ -1,4 +1,7 @@
-# Law of Total Probability (Discrete, From First Principles)
+---
+title: "Law of Total Probability (Discrete, From First Principles)"
+date: 2025-11-19
+---
 
 Short walkthrough of the **law of total probability** in the **discrete** setting, using notation common in TCS: a finite domain $\mathcal{X}$, distributions $p(x)$ on $\mathcal{X}$, and events as subsets of $\mathcal{X}$.
 

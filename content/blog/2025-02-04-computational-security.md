@@ -1,4 +1,7 @@
-# Computational Security
+---
+title: "Computational Security"
+date: 2025-02-04
+---
 
 The foundations of modern cryptography rest upon a remarkable paradigm shift: moving from Shannon's perfect secrecy to computational security. While Shannon's 1949 work established the mathematical foundations of perfect secrecy, it also revealed a fundamental limitation - the key length must be at least as long as the message. This constraint, while theoretically elegant, severely limited practical applications.
 
@@ -15,9 +18,9 @@ GM: ∀A ∈ PPT: Pr[A breaks scheme] $\leq$ negl($\lambda$)
 
 This transition fundamentally changed how we construct secure systems, leading to practical primitives like pseudorandom functions, public-key encryption, and zero-knowledge proofs.
 
-# Polynomial-Time Adversaries
+## Polynomial-Time Adversaries
 
-## Security Game Framework
+### Security Game Framework
 
 Consider a PRF F_k: {0,1}^n → {0,1}^n with key k ∈ {0,1}^λ. The standard security game PRF_A(λ) proceeds as:
 
@@ -27,7 +30,7 @@ Consider a PRF F_k: {0,1}^n → {0,1}^n with key k ∈ {0,1}^λ. The standard se
 4. If b = 1: A gets oracle access to f
 5. A outputs guess b'
 
-### Algorithm: PRF Security Game PRF_A(λ)
+#### Algorithm: PRF Security Game PRF_A(λ)
 
 Input: Security parameter λ
 
@@ -39,7 +42,7 @@ Input: Security parameter λ
    - Give A oracle access to f
 5. Receive guess b' from A
 
-## Unbounded Adversary Analysis
+### Unbounded Adversary Analysis
 
 Without polynomial-time restriction, consider this attack strategy:
 
@@ -48,7 +51,7 @@ Without polynomial-time restriction, consider this attack strategy:
 3. If ∃k such that T[x] matches all queries: output 0
 4. Otherwise: output 1
 
-### Algorithm: Exponential-time Attack Strategy
+#### Algorithm: Exponential-time Attack Strategy
 
 Input: Oracle access to O
 Output: Bit b'
@@ -62,7 +65,7 @@ Output: Bit b'
 
 This achieves advantage 1 - 2^(-λ) but requires O(2^n) time and space.
 
-## Uniform vs Non-uniform Adversaries
+### Uniform vs Non-uniform Adversaries
 
 We distinguish between two types of polynomial-time adversaries:
 
@@ -102,9 +105,9 @@ These relaxations enabled a new framework where security could be based on compu
 $$ \text{Shannon: } \forall \mathcal{A}: \Pr[\mathcal{A} \text{ breaks scheme}] = 0 $$
 $$ \text{GM: } \forall \mathcal{A} \in \mathsf{PPT}: \Pr[\mathcal{A} \text{ breaks scheme}] \leq \mathsf{negl}(\lambda) $$
 
-# Polynomial-Time Adversaries
+## Polynomial-Time Adversaries
 
-## Security Game Framework
+### Security Game Framework
 
 Consider a PRF $F_k: \{0,1\}^n \rightarrow \{0,1\}^n$ with key $k \in \{0,1\}^\lambda$. The standard security game $\mathsf{PRF}_{\mathcal{A}}(\lambda)$ proceeds as:
 
@@ -114,7 +117,7 @@ Consider a PRF $F_k: \{0,1\}^n \rightarrow \{0,1\}^n$ with key $k \in \{0,1\}^\l
 4. If $b = 1$: $\mathcal{A}$ gets oracle access to $f$
 5. $\mathcal{A}$ outputs guess $b'$
 
-### Algorithm: PRF Security Game $\mathsf{PRF}_{\mathcal{A}}(\lambda)$
+#### Algorithm: PRF Security Game $\mathsf{PRF}_{\mathcal{A}}(\lambda)$
 
 **Input**: Security parameter $\lambda$
 
@@ -126,7 +129,7 @@ Consider a PRF $F_k: \{0,1\}^n \rightarrow \{0,1\}^n$ with key $k \in \{0,1\}^\l
    - Give $\mathcal{A}$ oracle access to $f$
 5. Receive guess $b'$ from $\mathcal{A}$
 
-## Unbounded Adversary Analysis
+### Unbounded Adversary Analysis
 
 Without polynomial-time restriction, consider this attack strategy:
 
@@ -137,7 +140,7 @@ Without polynomial-time restriction, consider this attack strategy:
 
 This achieves advantage $1 - 2^{-\lambda}$ but requires $O(2^n)$ time and space.
 
-## Uniform vs Non-uniform Adversaries
+### Uniform vs Non-uniform Adversaries
 
 We distinguish between two types of polynomial-time adversaries:
 
@@ -160,15 +163,15 @@ With either type of poly-time restriction:
 - Storage bounded by $\mathsf{poly}(\lambda)$ bits
 - Advantage must be negligible: $\mathsf{Adv}^{\mathsf{PRF}}_{\mathcal{A}}(\lambda) \leq \mathsf{negl}(\lambda)$
 
-# Negligible Success Probability
+## Negligible Success Probability
 
-## Formal Definition
+### Formal Definition
 
 A function $\epsilon: \mathbb{N} \rightarrow \mathbb{R}^+$ is negligible if for every polynomial $p$:
 
 $$ \exists n_0 \in \mathbb{N}: \forall n > n_0: \epsilon(n) < \frac{1}{p(n)} $$
 
-## Why Not "Almost Zero"?
+### Why Not "Almost Zero"?
 
 Consider these candidate success probabilities:
 
@@ -177,7 +180,7 @@ Consider these candidate success probabilities:
 3. $\epsilon_3(n) = \frac{1}{n^2}$ (negligible)
 4. $\epsilon_4(n) = \frac{1}{\log n}$ (not negligible)
 
-## Analysis of Negligible Functions
+### Analysis of Negligible Functions
 
 For polynomial $p(n)$:
 
@@ -186,7 +189,7 @@ For polynomial $p(n)$:
 - $\epsilon_3(n) = \frac{1}{n^2}$: Negligible as $\frac{1}{n^2} < \frac{1}{n^c}$ for $c \leq 2$
 - $\epsilon_4(n) = \frac{1}{\log n}$: Not negligible as $p(n) = n$ gives $\frac{1}{\log n} > \frac{1}{n}$ infinitely often
 
-## Composition and Amplification
+### Composition and Amplification
 
 Key property: Polynomial repetition of negligible probability remains negligible.
 

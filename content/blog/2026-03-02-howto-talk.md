@@ -1,10 +1,7 @@
 ---
-title: How to do a presentation
-sidebarTitle: How to presentation
-asIndexPage: false
+title: "How to write a conference talk"
+date: 2026-03-02
 ---
-
-# How to write a conference talk
 
 Last year, I asked for my supervisor help in writing a talk about my research. My recent talk had to be prepared during a heavy workload, I was significantly under prepared and didn't look at the guidance I received earlier.
 

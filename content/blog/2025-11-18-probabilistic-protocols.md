@@ -1,4 +1,7 @@
-# Analysing a protocol as a discrete random variable
+---
+title: "Analysing a protocol as a discrete random variable"
+date: 2025-11-18
+---
 
 Probabilistic proof protocols can be modelled as a coin flipping game which helps simplify the protocol and how the bounds work.
 

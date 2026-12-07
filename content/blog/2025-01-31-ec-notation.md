@@ -1,4 +1,7 @@
-# Additive vs. Multiplicative Notation in Elliptic Curve Cryptography
+---
+title: "Additive vs. Multiplicative Notation in Elliptic Curve Cryptography"
+date: 2025-01-31
+---
 
 Working with Elliptic Curve Crypto, there are 2 (main) different notations - additive and multiplicative, representing different ways to think about group operations. Which one is better? We'll see the difference and identify which one is better for which protocol.
 
@@ -156,7 +159,7 @@ For groups $\mathbb{G}_1, \mathbb{G}_2$:
 - Familiar from classical cryptography
 - Simpler for showing homomorphic properties
 
-# Examples from papers
+## Examples from papers
 
 ## Creative Notations in Academic Literature
 
