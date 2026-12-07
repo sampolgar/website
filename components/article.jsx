@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { formatDate } from "@/lib/posts";
-
+//
 // Wraps every page in content/.
 //  - home page: just the content
 //  - posts (anything with a `date`): back link, title, date, contents
@@ -19,7 +19,9 @@ export function Article({ toc = [], metadata = {}, children }) {
     );
   }
 
-  const back = metadata.filePath?.startsWith("content/life/") ? "/blog#life" : "/blog";
+  const back = metadata.filePath?.startsWith("content/life/")
+    ? "/blog#life"
+    : "/blog";
   // Contents list: top-level sections only, so it stays short.
   const topDepth = Math.min(...toc.map((h) => h.depth));
   const headings = toc.filter((h) => h.depth === topDepth);
