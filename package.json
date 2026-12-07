@@ -2,6 +2,7 @@
   "name": "sampolgar-website",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@10.17.1",
   "description": "Sam Polgar's personal website.",
   "scripts": {
     "dev": "next dev",
